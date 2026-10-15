@@ -1,18 +1,17 @@
-import React from "react";
+
 import { createBrowserRouter, RouterProvider } from "react-router";
 import Home from "./Pages/Home";
 import MainLayout from "./Layout/MainLayout";
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-const App = () => {
-  const clinet=new QueryClient({
-    defaultOptions:{
-         queries:{
-      retry:
+const client = new QueryClient({
+  defaultOptions:{
+    queries:{
+
     }
-    }
- 
-  });
+  }
+});
+
   const router = createBrowserRouter([
     {
       Component: MainLayout,
@@ -24,7 +23,15 @@ const App = () => {
       ],
     },
   ]);
-  return <RouterProvider router={router} />;
+  const App = () => {
+  return (
+    <>
+      <QueryClientProvider client={client}>
+        
+        <RouterProvider router={router} />
+      </QueryClientProvider>
+    </>
+  );
 };
 
 export default App;
