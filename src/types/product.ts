@@ -1,12 +1,12 @@
-interface Iproduct {
+export interface Product {
+  id: string;
   name: string;
   description: string;
   price: number;
   originalPrice: number;
   image: string;
-  id: string;
   category: string;
-  unit: number;
+  unit: string;
   stock: number;
   isOrganic: boolean;
   rating: number;

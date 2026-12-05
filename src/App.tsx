@@ -1,36 +1,10 @@
-
-import { createBrowserRouter, RouterProvider } from "react-router";
-import Home from "./Pages/Home";
-import MainLayout from "./Layout/MainLayout";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-const client = new QueryClient({
-  defaultOptions:{
-    queries:{
-
-    }
-  }
-});
-
-  const router = createBrowserRouter([
-    {
-      Component: MainLayout,
-      children: [
-        {
-          path: "/",
-          Component: Home,
-        },
-      ],
-    },
-  ]);
-  const App = () => {
+const App = () => {
   return (
-    <>
-      <QueryClientProvider client={client}>
-        
-        <RouterProvider router={router} />
-      </QueryClientProvider>
-    </>
+    <div className="min-h-screen bg-amber-50 flex items-center justify-center">
+      <h1 className="text-3xl font-bold text-emerald-800">
+        InstantMart Setup Complete! 🛒
+      </h1>
+    </div>
   );
 };
 
