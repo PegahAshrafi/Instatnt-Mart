@@ -1,5 +1,4 @@
 import { useProducts } from "../../hooks/useProducts";
-import ProductCard from "../common/ProductCard";
 import { ArrowRight, Plus } from "lucide-react";
 
 const ProductList = () => {
@@ -8,7 +7,7 @@ const ProductList = () => {
   if (isError) return <p>Error</p>;
   return (
     <section>
-      <div className="flex  justify-between p-3 ">
+      <div className="flex justify-between p-3 ">
         <div>
           <h2 className="text-2xl font-semibold px-1">Popular Products</h2>
           <p className="text-sm text-app-text-light mt-1">
