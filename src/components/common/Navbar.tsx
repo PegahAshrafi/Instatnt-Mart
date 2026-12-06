@@ -1,5 +1,7 @@
-import { User } from "lucide-react";
+import { User, X } from "lucide-react";
+import { useState } from "react";
 const Navbar = () => {
+  const [isOpen,setIsOpen] = useState(false)
   return (
     <nav className="bg-white sticky top-0 z-50 border-b border-app-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 gap-4">
@@ -85,23 +87,43 @@ const Navbar = () => {
                 <User />
                 SignIn
               </a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-menu md:hidden"
-                aria-hidden="true"
-              >
-                <path d="M4 5h16"></path>
-                <path d="M4 12h16"></path>
-                <path d="M4 19h16"></path>
-              </svg>
+               {setIsOpen && (
+              <button type="button" onClick={() => setIsOpen((prev) => !prev)}> 
+                    
+                :<X/>
+              </button>
+                )}
+
+              
+             
+            
+              {isOpen && (
+                <>
+                  <nav className="flex flex-col gap-4 mt-6 text-sm text-zinc-700">
+                    <a
+                      href="/"
+                      onClick={() => setIsOpen(false)}
+                      className="hover:text-app-orange transition-colors"
+                    >
+                      Home
+                    </a>
+                    <a
+                      href="/products"
+                      onClick={() => setIsOpen(false)}
+                      className="hover:text-app-orange transition-colors"
+                    >
+                      Products
+                    </a>
+                    <a
+                      href="/deals"
+                      onClick={() => setIsOpen(false)}
+                      className="hover:text-app-orange transition-colors"
+                    >
+                      Deals
+                    </a>
+                  </nav>
+                </>
+              )}
             </div>
           </div>
         </div>

@@ -1,20 +1,26 @@
-import { BrowserRouter, Routes, Route } from "react-router";
+import {  createBrowserRouter, RouterProvider } from "react-router";
 import MainLayout from "./components/layout/MainLayout";
-import HomePage from "./components/common/HomePage";
+import HomePage from "./pages/HomePage";
+import ProductsPage from "./pages/ProductsPage";
 
-
-const App = () => {
-  return (
-    <BrowserRouter>
-      <Routes>
-        {/* لایوت والد */}
-        <Route element={<MainLayout />}>
-          {/* صفحه‌ای که داخل Outlet رندر می‌شود */}
-          <Route path="" element={<HomePage/>}/>  
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  );
+const router = createBrowserRouter([
+  {
+    Component: MainLayout,
+    children: [
+      {
+        path: "/",
+        Component: HomePage,
+      },
+      {
+        path: "/products",
+        Component: ProductsPage,
+      },
+    ],
+  },
+  
+]);
+const App =  () => {
+  return <RouterProvider router={router} />;
 };
 
 export default App;
