@@ -1,6 +1,11 @@
 import { type Category } from "../types/category";
 export const CATEGORIES: Category[] = [
   {
+    id: 10,
+    title: "All Products",
+    image: "/",
+  },
+  {
     id: 1,
     title: "Fruits & Vegetables",
     image: "categories/fruits.png",
@@ -26,7 +31,7 @@ export const CATEGORIES: Category[] = [
     title: "Meat & Seafood",
     image: "/categories/meat.png",
   },
-  { id: 7, title: "Snacks", image: "/categories/snacks.png", },
+  { id: 7, title: "Snacks", image: "/categories/snacks.png" },
   {
     id: 8,
     title: "Frozen Foods",
