@@ -9,9 +9,9 @@ const HomePage = () => {
     <div className="min-h-screen p-5 bg-[#faf7f2]">
       <Hero />
       <CategoryProductCard />
-      <ProductList/>
-      <DownloadAppCard/>
-      <SubscribeForm/>
+      <ProductList />
+      <DownloadAppCard />
+      <SubscribeForm />
     </div>
   );
 };

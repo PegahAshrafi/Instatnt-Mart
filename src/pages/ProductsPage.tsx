@@ -5,17 +5,28 @@ import ProductCard from "../components/common/ProductCard";
 import { useProducts } from "../hooks/useProducts";
 import { useState } from "react";
 
-
 const ProductsPage = () => {
-  const { data: products, isError } = useProducts();
-   const [selectedCategory, setSelectedCategory] = useState("ALL");
-   const filteredProducts = 
-   selectedCategory === "ALL"
-   ? products
-   : products?.filter((products)=> products.category===selectedCategory);
+  const { data: products, isError, isLoading } = useProducts();
+  const [selectedCategory, setSelectedCategory] = useState("ALL");
+  const [minPrice, setMinPrice] = useState<string>("");
+  const [maxPrice, setMaxPrice] = useState<string>("");
+  const filteredProducts = products?.filter((product) => {
+    const matchCategory =
+      selectedCategory === "ALL" || product.category === selectedCategory;
 
+    const matchMin = minPrice === "" || product.price >= Number(minPrice);
+
+    const matchMax = maxPrice === "" || product.price <= Number(maxPrice);
+
+    return matchCategory && matchMin && matchMax;
+  });
+  const handleClearFilters = () => {
+    setSelectedCategory("ALL");
+    setMinPrice("");
+    setMaxPrice("");
+  };
   if (isError) return <p>Error</p>;
-
+if (isLoading) return <p>Loading...</p>
   // console.log("دسته‌بندی انتخاب‌شده:", selectedCategory);
   // console.log("دسته‌بندی‌های محصولات:", [
   //   ...new Set(products?.map((product) => product.category)),
@@ -35,6 +46,11 @@ const ProductsPage = () => {
             <Sidebar
               selectedCategory={selectedCategory}
               onCategoryChange={setSelectedCategory}
+              minPrice={minPrice}
+              maxPrice={maxPrice}
+              onMinPriceChange={setMinPrice}
+              onMaxPriceChange={setMaxPrice}
+              onClearFilters={handleClearFilters}
             />
             <div>
               <div className="">
@@ -44,7 +60,7 @@ const ProductsPage = () => {
                       All Products
                     </h1>
                     <p className="text-sm text-app-text-light mt-0.5">
-                      {filteredProducts?.length} products found
+                      {/* {filteredProducts?.length} products found */}
                     </p>
                   </div>
                   <div className="flex flex-col lg:items-center gap-3 text-sm   border-green-950">
@@ -66,6 +82,7 @@ const ProductsPage = () => {
                     <ProductCard key={item.id} product={item} />
                   ))}
                 </div>
+                
               </div>
             </div>
           </div>

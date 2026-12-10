@@ -3,6 +3,7 @@ import MainLayout from "./components/layout/MainLayout";
 import HomePage from "./pages/HomePage";
 import ProductsPage from "./pages/ProductsPage";
 import DealsPage from "./pages/DealsPage";
+import SignInForm from "./pages/SignInForm";
 
 const router = createBrowserRouter([
   {
@@ -22,6 +23,12 @@ const router = createBrowserRouter([
       },
     ],
   },
+  
+    {
+      path: "/login",
+      Component: SignInForm,
+    },
+  
 ]);
 const App =  () => {
   return <RouterProvider router={router} />;
