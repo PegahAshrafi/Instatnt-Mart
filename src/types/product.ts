@@ -15,3 +15,4 @@ export interface Product {
   updatedAt: string;
   discount: number;
 }
+

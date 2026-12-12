@@ -28,11 +28,15 @@ const Sidebar = ({
           </h3>
           <div className="flex flex-col items-baseline ">
             {CATEGORIES.map((item) => {
-              const isSelected = selectedCategory === item.title;
+             const isSelected = selectedCategory === item.category;
               return (
                 <button
                   key={item.id}
-                  onClick={() => onCategoryChange(item.title)}
+                  onClick={() =>
+                    onCategoryChange(
+                      item.category === "" ? "ALL" : item.category,
+                    )
+                  }
                   className={`w-full text-left px-3 py-2 text-sm rounded-md transition-all ${
                     isSelected
                       ? "bg-green-800 text-white font-medium"

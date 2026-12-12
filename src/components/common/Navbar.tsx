@@ -1,8 +1,11 @@
-import { Menu, User, X } from "lucide-react";
+import { Menu, ShoppingCart, User, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
+import { useCartStore } from "../../store/useCartStore";
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { openCart, items } = useCartStore();
   return (
     <nav className="bg-white sticky top-0 z-50 border-b border-app-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 gap-4">
@@ -30,7 +33,7 @@ const Navbar = () => {
         <div className="w-full flex items-center justify-end gap-4 lg:gap-10">
           <div className="hidden md:flex items-center gap-6 text-sm text-zinc-600">
             <Link to="/">Home</Link>
-           <Link to="/products">Products</Link>
+            <Link to="/products">Products</Link>
             <Link to="/Deals">Deals</Link>
           </div>
           <div className="hidden sm:flex flex-1 max-w-sm text-xs sm:text-sm">
@@ -59,25 +62,17 @@ const Navbar = () => {
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div
+          onClick={openCart}
+          className="flex items-center gap-3 relative p-2"
+        >
           <button className="relative p-2 rounded-xl">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="lucide lucide-shopping-cart size-5 text-zinc-900"
-              aria-hidden="true"
-            >
-              <circle cx="8" cy="21" r="1"></circle>
-              <circle cx="19" cy="21" r="1"></circle>
-              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
-            </svg>
+            <ShoppingCart className="h-6 w-6 text-gray-700" />
+            {items.length > 0 && (
+              <span className="absolute top-0 right-0 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white">
+                {items.reduce((acc, item) => acc + item.quantity,0)}
+              </span>
+            )}
           </button>
           <div className="relative">
             <div className="flex items-center gap-2">

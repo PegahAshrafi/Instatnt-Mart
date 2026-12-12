@@ -1,10 +1,13 @@
+import { useCartStore } from "../../store/useCartStore";
 import type { Product } from "../../types/product";
 import { Plus } from "lucide-react";
 
 interface ProductCardProps {
   product: Product;
 }
+
 const ProductCard = ({ product }: ProductCardProps) => {
+  const { addToCart } = useCartStore();
   return (
     <div className=" rounded-2xl overflow-hidden shadow hover:shadow-md transition-all duration-300 group animate-fade-in cursor-pointer">
       <div className="relative aspect-square overflow-hidden">
@@ -50,7 +53,8 @@ const ProductCard = ({ product }: ProductCardProps) => {
               $ {product.originalPrice}
             </span>
           </div>
-          <button className="size-7 rounded-full bg-orange-600 text-white flex items-center justify-center shrink-0 hover:bg-app-orange-dark transition-colors active:scale-95">
+          <button  onClick={() => addToCart(product)}
+  className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-white hover:bg-orange-600 shadow-sm">
             <Plus size={18} />
           </button>
         </div>
