@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useCartStore } from "../../store/useCartStore";
 import type { Product } from "../../types/product";
 import { Plus } from "lucide-react";
@@ -11,17 +12,20 @@ const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <div className=" rounded-2xl overflow-hidden shadow hover:shadow-md transition-all duration-300 group animate-fade-in cursor-pointer">
       <div className="relative aspect-square overflow-hidden">
-        <img src={product.image} alt={product.name} />
-        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span className="px-2 py-0.5 text-[10px] font-semibold uppercase bg text-white rounded-full">
-            {product.discount} % OFF
-          </span>
-        </div>
+        <Link to={`/products/${product.id}`}>
+          <img src={product.image} alt={product.name} />
+          <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+            <span className="px-2 py-0.5 text-[10px] font-semibold uppercase bg text-white rounded-full">
+              {product.discount} % OFF
+            </span>
+          </div>
+        </Link>
       </div>
       <div className=" p-3.5 text-zinc-700">
-        <div className="flex">
+        <Link to={`/products/${product.id}`}>
           <p className="text-sm  mb-1.5 ">{product.name}</p>
-        </div>
+        </Link>
+
         <div className="flex items-center gap-1 mb-2">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -53,8 +57,10 @@ const ProductCard = ({ product }: ProductCardProps) => {
               $ {product.originalPrice}
             </span>
           </div>
-          <button  onClick={() => addToCart(product)}
-  className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-white hover:bg-orange-600 shadow-sm">
+          <button
+            onClick={() => addToCart(product)}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-white hover:bg-orange-600 shadow-sm"
+          >
             <Plus size={18} />
           </button>
         </div>

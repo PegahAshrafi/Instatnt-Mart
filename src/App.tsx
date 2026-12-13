@@ -4,6 +4,8 @@ import HomePage from "./pages/HomePage";
 import ProductsPage from "./pages/ProductsPage";
 import DealsPage from "./pages/DealsPage";
 import SignInForm from "./pages/SignInForm";
+import ProductDetailPage from "./pages/ProductDetailPage";
+
 
 const router = createBrowserRouter([
   {
@@ -21,14 +23,17 @@ const router = createBrowserRouter([
         path: "/Deals",
         Component: DealsPage,
       },
+      {
+        path: "/products/:id",
+        Component: ProductDetailPage,
+      },
     ],
   },
-  
-    {
-      path: "/login",
-      Component: SignInForm,
-    },
-  
+
+  {
+    path: "/login",
+    Component: SignInForm,
+  },
 ]);
 const App =  () => {
   return <RouterProvider router={router} />;

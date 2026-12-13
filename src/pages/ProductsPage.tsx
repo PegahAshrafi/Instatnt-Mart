@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { Home, SlidersHorizontal } from "lucide-react";
-import Sidebar from "../components/ProductsComponents/Sidebar";
+import Sidebar from "../components/ProductsPageComponents/Sidebar";
 import ProductCard from "../components/common/ProductCard";
 import { useProducts } from "../hooks/useProducts";
 import { useState } from "react";

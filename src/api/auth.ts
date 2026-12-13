@@ -5,12 +5,10 @@ const Base_URL =
 export const signInApi = async (
   credentials: SignInRequest,
 ): Promise<SignInResponse> => {
- 
   const response = await axios.post<SignInResponse>(
     `${Base_URL}/auth/login`,
     credentials,
   );
 
- 
   return response.data;
 };
