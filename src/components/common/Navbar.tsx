@@ -1,11 +1,32 @@
-import { Menu, ShoppingCart, User, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  LogOut,
+  MapPin,
+  Menu,
+  Package,
+  ShieldCheck,
+  ShoppingCart,
+  User,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { useCartStore } from "../../store/useCartStore";
 
 const Navbar = () => {
+  // before login
   const [isOpen, setIsOpen] = useState(false);
+  // after login
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const { openCart, items } = useCartStore();
+  const savedUser = localStorage.getItem("user");
+  const user = savedUser ? JSON.parse(savedUser) : null;
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.reload();
+  };
   return (
     <nav className="bg-white sticky top-0 z-50 border-b border-app-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 gap-4">
@@ -70,59 +91,80 @@ const Navbar = () => {
             <ShoppingCart className="h-6 w-6 text-gray-700" />
             {items.length > 0 && (
               <span className="absolute top-0 right-0 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white">
-                {items.reduce((acc, item) => acc + item.quantity,0)}
+                {items.reduce((acc, item) => acc + item.quantity, 0)}
               </span>
             )}
           </button>
-          <div className="relative">
-            <div className="flex items-center gap-2">
-              <a
-                href=""
-                className="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-green-950 rounded-full hover:bg-green-950-light transition-colors"
-              >
-                <User />
-                SignIn
-              </a>
+          {user ? (
+            <div className="relative">
               <button
                 type="button"
-                className="md:hidden text-zinc-900 relative z-50"
-                onClick={() => setIsOpen((prev) => !prev)}
-                aria-label="Toggle menu"
+                onClick={() => setIsUserMenuOpen((prev) => !prev)}
+                className="flex items-center gap-1.5 focus:outline-none"
               >
-                {isOpen ? <X /> : <Menu />}
+               
+                <span className="w-9 h-9 rounded-full bg-emerald-950 text-white font-semibold flex items-center justify-center text-sm uppercase">
+                  {user.name ? user.name[0] : user.email[0]}
+                </span>
+                {/* فلش رو به پایین */}
+                <ChevronDown className="w-4 h-4 text-zinc-600" />
               </button>
-
-              {isOpen && (
-                <>
-                  <nav className="md:hidden absolute right-0 top-12 w-48 bg-white border border-zinc-200 rounded-2xl shadow-lg p-4 z-40">
-                    <div className="flex flex-col gap-3 text-sm font-medium text-zinc-700">
-                      <a
-                        href="/"
-                        onClick={() => setIsOpen(false)}
-                        className="hover:text-orange-500 transition-colors"
-                      >
-                        Home
-                      </a>
-                      <a
-                        href="/products"
-                        onClick={() => setIsOpen(false)}
-                        className="hover:text-orange-500 transition-colors"
-                      >
-                        Products
-                      </a>
-                      <a
-                        href="/deals"
-                        onClick={() => setIsOpen(false)}
-                        className="hover:text-orange-500 transition-colors"
-                      >
-                        Deals
-                      </a>
-                    </div>
-                  </nav>
-                </>
-              )}
             </div>
-          </div>
+          ) : (
+            // اگر لاگین نبود: نمایش دکمه ورود
+            <Link
+              to="/login"
+              className="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-green-950 rounded-full hover:bg-green-900 transition-colors"
+            >
+              <User className="size-4" />
+              SignIn
+            </Link>
+          )}
+          <button
+            type="button"
+            className="md:hidden text-zinc-900 relative z-50"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+          >
+            {isOpen ? <X /> : <menu />}
+          </button>
+
+          {isOpen && (
+            <>
+              <nav className="md:hidden absolute right-0 top-12 w-48 bg-white border border-zinc-200 rounded-2xl shadow-lg p-4 z-40">
+                <div className="flex flex-col gap-3 text-sm font-medium text-zinc-700">
+                  <a
+                    href="/"
+                    onClick={() => setIsOpen(false)}
+                    className="hover:text-orange-500 transition-colors"
+                  >
+                    Home
+                  </a>
+                  <a
+                    href="/products"
+                    onClick={() => setIsOpen(false)}
+                    className="hover:text-orange-500 transition-colors"
+                  >
+                    Products
+                  </a>
+                  <a
+                    href="/deals"
+                    onClick={() => setIsOpen(false)}
+                    className="hover:text-orange-500 transition-colors"
+                  >
+                    Deals
+                  </a>
+                  <button
+                    onClick={handleLogout}
+                    className="p-2 text-zinc-500 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors"
+                    title="Logout"
+                  >
+                    <LogOut className="size-4" />
+                  </button>
+                </div>
+              </nav>
+            </>
+          )}
         </div>
       </div>
     </nav>
