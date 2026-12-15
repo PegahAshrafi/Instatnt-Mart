@@ -1,8 +1,9 @@
-import { Link, useParams } from "react-router";
+import {  useParams } from "react-router";
 import { useProducts } from "../hooks/useProducts";
 import { Minus, Plus, Star } from "lucide-react";
 import { useCartStore } from "../store/useCartStore";
 import { useState } from "react";
+import ProductReviews from "@/components/Product_details/ProductReviews";
 
 const ProductDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -99,11 +100,7 @@ const ProductDetailPage = () => {
         </div>
       </div>
       <section>
-        <span>Customer Reviews</span>
-        <div>
-            <span>4.5</span>
-           
-        </div>
+        <ProductReviews productId={product.id}/>
       </section>
     </div>
   );
