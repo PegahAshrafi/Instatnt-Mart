@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { SignInRequest, SignInResponse, User } from "../types/auth";
+import type { SignInRequest, SignInResponse, SignUpRequest,SignUpResponse} from "../types/auth";
 
 const Base_URL =
   "https://grocery-delivery-server-nu.vercel.app/api";
@@ -8,8 +8,12 @@ const Base_URL =
   const response = await axios.post<SignInResponse>(
     `${Base_URL}/auth/login`,
     credentials,
-  );
-
+  );return response.data;
+};
+export const signUpApi = async (
+  data: SignUpRequest,
+): Promise<SignUpResponse> => {
+  const response = await axios.post<SignUpResponse>("/auth/register", data);
   return response.data;
 };
 // // تابع استعلام وضعیت کاربر جاری از سرور

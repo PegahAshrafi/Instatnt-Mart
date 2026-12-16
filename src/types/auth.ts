@@ -17,3 +17,14 @@ export interface SignInResponse {
   user: User;
   token: string;
 }
+export interface SignUpRequest {
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface SignUpResponse {
+  message?: string;
+  token?: string;
+  user?: User;
+}
