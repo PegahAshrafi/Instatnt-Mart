@@ -39,7 +39,7 @@ export const guestMenuItems: IMenuItem[] = [
   },
 ];
 
-// ۲. آیتم‌های منو در حالت «لاگین‌شده» (دراپ‌داون پروفایل کاربر)
+// ۲.آیتم‌های منو در حالت «لاگین‌شدبر)
 export const userMenuItems: IMenuItem[] = [
   {
     id: "orders",

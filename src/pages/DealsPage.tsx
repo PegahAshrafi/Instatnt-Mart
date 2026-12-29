@@ -1,6 +1,10 @@
+import ProductsPage from "./ProductsPage"
+
 const DealsPage = () => {
   return (
-    <div>DealsPage</div>
+    <div>
+      <ProductsPage/>
+    </div>
   )
 }
 
